@@ -1,4 +1,7 @@
 import { motion } from "framer-motion";
+import { useState } from "react";
+import { Briefcase, Rocket } from "lucide-react";
+import { SectionHeader } from "../SectionHeader";
 
 const projects = [
   {
@@ -6,92 +9,110 @@ const projects = [
     tag: "Restaurant SaaS OS",
     period: "2025 – 2026",
     tech: ["Turborepo", "Hono.js", "Next.js 14", "Gemini 2.0 Flash", "PostgreSQL", "SSE", "Cloudflare R2"],
-    points: [
-      "Authored full product doc suite before dev: PRD, App Flow, Tech Spec, Phase-wise Implementation Plan, AI Rules.",
-      "Scoped 172-endpoint, 28-table multi-tenant SaaS across QR ordering, live KDS (SSE), queue engine, loyalty, complaint AI, and super-admin portal.",
-      "Defined AI complaint intelligence: 8-domain categorization, 4-tier urgency, multilingual translation — spec'd for Gemini before engineering.",
-    ],
-    accent: "from-primary to-accent",
+    summary:
+      "Authored full product doc suite (PRD, App Flow, Tech Spec, Implementation Plan, AI Rules) and scoped a 172-endpoint, 28-table multi-tenant SaaS across QR ordering, live KDS, queue engine, loyalty, and complaint AI.",
   },
   {
     name: "Canovet",
     tag: "Pet-Care Service Platform",
     period: "Jan 2026 – Present",
-    tech: ["Node.js", "Express 5", "PostgreSQL", "Redis", "Expo React Native", "Razorpay"],
-    points: [
-      "Defined end-to-end product: 3 user roles, 6 service types, booking lifecycle with 6+ states, cancellation policy, promo system, review/complaint layer.",
-      "Prioritized Razorpay integration and partner matchmaking as core MVP — deferred Socket.io real-time and Redis GEORADIUS to post-MVP based on complexity/impact.",
-    ],
-    accent: "from-accent to-primary",
+    tech: ["Node.js", "Express 5", "PostgreSQL", "Redis", "Expo RN", "Razorpay"],
+    summary:
+      "Defined end-to-end product across 3 user roles and 6 service types. Prioritized Razorpay and partner matchmaking as core MVP; deferred Socket.io real-time and GEORADIUS post-MVP.",
   },
   {
     name: "Hubbl",
     tag: "Tech Community Platform",
     period: "2025 – Present",
     tech: ["React 19", "Express 5", "PostgreSQL", "GSAP", "node-cron"],
-    points: [
-      "Identified core problem: no unified platform for Indian tech community organizers to find speakers. Designed bi-directional matchmaking as the core PM decision.",
-      "Defined 4-role user journey and application lifecycle (PENDING → UNDER_REVIEW → APPROVED/REJECTED); prioritized automated event ingestion as a growth lever.",
-    ],
-    accent: "from-primary via-accent to-primary",
+    summary:
+      "Identified the core matchmaking problem for Indian tech community organizers and designed bi-directional invitation as the central PM decision. 4-role journey with a full application lifecycle.",
   },
 ];
 
-export function Projects() {
-  return (
-    <section id="projects" className="relative py-24">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">
-          04 — Selected Projects
-        </div>
-        <h2 className="font-display text-4xl font-bold md:text-5xl">
-          Products I've <span className="text-gradient">scoped & shipped</span>.
-        </h2>
+const tabs = [
+  { name: "Project", Icon: Briefcase },
+  { name: "More", Icon: Rocket },
+];
 
-        <div className="mt-14 space-y-6">
-          {projects.map((p, i) => (
-            <motion.article
-              key={p.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="glass-card glow-hover group relative overflow-hidden rounded-3xl p-8 md:p-10"
-            >
-              <div
-                className={`absolute -right-20 -top-20 h-64 w-64 rounded-full bg-gradient-to-br ${p.accent} opacity-20 blur-3xl transition-opacity group-hover:opacity-40`}
-              />
-              <div className="relative grid gap-6 md:grid-cols-[1fr_2fr]">
-                <div>
-                  <div className="text-sm uppercase tracking-widest text-muted-foreground">
-                    {p.tag}
-                  </div>
-                  <h3 className="mt-2 font-display text-3xl font-bold text-gradient">
-                    {p.name}
-                  </h3>
-                  <div className="mt-2 text-sm text-muted-foreground">{p.period}</div>
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {p.tech.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs text-foreground"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <ul className="space-y-3">
-                  {p.points.map((pt, idx) => (
-                    <li key={idx} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
-                      <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-accent" />
-                      <span>{pt}</span>
-                    </li>
+export function Projects() {
+  const [active, setActive] = useState(0);
+
+  return (
+    <section id="projects" className="dk-safe-x-padding dk-safe-layout dk-section-distance">
+      <SectionHeader
+        title="My Latest Project"
+        description="Take a look at what I've defined, scoped, and shipped — case studies and real product work."
+      />
+      <div className="mt-12">
+        <div className="flex flex-col items-center justify-center gap-9 md:flex-row md:items-start">
+          <div className="flex flex-row gap-4 rounded-2xl bg-[var(--gray)] p-3 md:flex-col md:rounded-[25px] md:p-[26px]">
+            {tabs.map((t, i) => (
+              <motion.button
+                key={t.name}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={() => setActive(i)}
+                className={`flex size-[75px] items-center justify-center rounded-2xl shadow-lg md:size-[150px] md:rounded-[25px] ${
+                  active === i ? "dk-gradient-bg text-white" : "bg-white text-accent"
+                }`}
+              >
+                <t.Icon className="size-8 md:size-14" strokeWidth={1.5} />
+              </motion.button>
+            ))}
+          </div>
+
+          <div className="w-full flex-1">
+            <div className="h-[600px] overflow-y-auto rounded-[36px] bg-[var(--gray)] p-[26px]">
+              {active === 0 ? (
+                <div className="grid grid-cols-1 gap-[26px] xl:grid-cols-2">
+                  {projects.map((p, i) => (
+                    <motion.article
+                      key={p.name}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.4, delay: i * 0.1 }}
+                      className="group relative overflow-hidden rounded-3xl bg-white p-6"
+                    >
+                      <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-gradient-to-br from-primary to-secondary opacity-20 blur-3xl transition-opacity group-hover:opacity-40" />
+                      <div className="relative">
+                        <div className="text-xs font-semibold uppercase tracking-widest text-accent2">
+                          {p.tag}
+                        </div>
+                        <h3 className="mt-2 font-montserrat text-2xl font-extrabold dk-gradient-text">
+                          {p.name}
+                        </h3>
+                        <div className="mt-1 text-sm text-accent2">{p.period}</div>
+                        <p className="mt-4 text-sm leading-relaxed text-accent">{p.summary}</p>
+                        <div className="mt-5 flex flex-wrap gap-2">
+                          {p.tech.map((t) => (
+                            <span
+                              key={t}
+                              className="rounded-full bg-[var(--gray)] px-3 py-1 text-xs font-medium text-accent"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </motion.article>
                   ))}
-                </ul>
-              </div>
-            </motion.article>
-          ))}
+                </div>
+              ) : (
+                <div className="flex h-full flex-col items-center justify-center text-center">
+                  <Rocket className="size-16 text-primary" strokeWidth={1.4} />
+                  <p className="mt-4 font-montserrat text-2xl font-bold text-accent">
+                    More coming soon
+                  </p>
+                  <p className="mt-2 max-w-sm text-sm text-accent2">
+                    New case studies and side projects will land here. Follow along on GitHub in the
+                    meantime.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </section>
