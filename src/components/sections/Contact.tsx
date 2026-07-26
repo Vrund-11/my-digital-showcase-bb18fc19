@@ -1,55 +1,104 @@
 import { motion } from "framer-motion";
+import { Linkedin, Github, Mail, Phone } from "lucide-react";
+import avatar from "@/assets/avatar.jpg";
+import { SectionHeader } from "../SectionHeader";
+
+const socials = [
+  {
+    href: "https://www.linkedin.com/in/vrund-upadhyay",
+    Icon: Linkedin,
+    label: "LinkedIn",
+    pos: "top-6 left-6 xl:left-24 xl:top-14",
+    init: { y: 50 },
+    delay: 0.4,
+  },
+  {
+    href: "https://github.com/Vrund-11",
+    Icon: Github,
+    label: "GitHub",
+    pos: "bottom-24 right-6 xl:right-24 xl:bottom-14",
+    init: { y: -50 },
+    delay: 0.6,
+  },
+  {
+    href: "tel:+919978803941",
+    Icon: Phone,
+    label: "Phone",
+    pos: "bottom-24 left-6 xl:left-24 xl:bottom-14",
+    init: { y: -50 },
+    delay: 0.8,
+  },
+  {
+    href: "mailto:vrundupadhyay1103@gmail.com",
+    Icon: Mail,
+    label: "Email",
+    pos: "top-6 right-6 xl:right-24 xl:top-14",
+    init: { y: 50 },
+    delay: 0.5,
+  },
+];
 
 export function Contact() {
   return (
-    <section id="contact" className="relative py-24">
-      <div className="mx-auto max-w-4xl px-6">
+    <section
+      id="contact"
+      className="relative dk-safe-x-padding dk-safe-layout overflow-hidden dk-section-distance lg:h-[900px]"
+      aria-label="Let's Connect"
+    >
+      <SectionHeader
+        title="Let's Connect"
+        description="Do you have a product that needs shipping — or a PM role to fill? I'm open to Product Manager and Associate Product Manager positions, and I reply fast."
+      />
+      <div className="relative mt-16 flex flex-col items-center justify-center">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ scale: 0.8, opacity: 0 }}
+          whileInView={{ scale: 1, opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="absolute -z-10 hidden size-96 animate-ping rounded-full dk-gradient-bg opacity-40 lg:block"
+        />
+        <motion.div
+          initial={{ y: 50, opacity: 0 }}
+          whileInView={{ y: 0, opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="glass-card relative overflow-hidden rounded-3xl p-10 text-center md:p-16"
+          className="size-52 overflow-hidden rounded-full bg-[var(--gray)] md:size-[330px] lg:size-[440px]"
         >
-          <div className="absolute inset-0 -z-10 bg-gradient-to-br from-primary/20 via-transparent to-accent/20" />
-          <div className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">
-            06 — Let's build
-          </div>
-          <h2 className="font-display text-4xl font-bold md:text-5xl">
-            Have a product that needs <span className="text-gradient">shipping</span>?
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-            I'm open to Product Manager and Associate Product Manager roles. Reach out — I reply
-            fast.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <a
-              href="mailto:vrundupadhyay1103@gmail.com"
-              className="rounded-full bg-gradient-to-r from-primary to-accent px-6 py-3 text-sm font-semibold text-primary-foreground shadow-[0_0_30px_oklch(0.68_0.22_295_/_0.5)] transition-transform hover:scale-105"
-            >
-              vrundupadhyay1103@gmail.com
-            </a>
-            <a
-              href="https://www.linkedin.com/in/vrund-upadhyay"
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full border border-border bg-card/50 px-6 py-3 text-sm font-semibold backdrop-blur transition-colors hover:border-primary/50"
-            >
-              LinkedIn
-            </a>
-            <a
-              href="https://github.com/Vrund-11"
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full border border-border bg-card/50 px-6 py-3 text-sm font-semibold backdrop-blur transition-colors hover:border-primary/50"
-            >
-              GitHub
-            </a>
-          </div>
+          <img src={avatar} alt="Vrund Upadhyay" className="h-full w-full object-cover" />
         </motion.div>
-        <footer className="mt-12 text-center text-sm text-muted-foreground">
-          © 2026 Vrund Upadhyay · Built with care in Ahmedabad
-        </footer>
+
+        {socials.map((s) => (
+          <motion.a
+            key={s.label}
+            href={s.href}
+            target={s.href.startsWith("http") ? "_blank" : undefined}
+            rel="noreferrer"
+            initial={{ opacity: 0, ...s.init }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            whileHover={{ scale: 1.1 }}
+            transition={{ duration: 0.5, delay: s.delay }}
+            className={`absolute z-10 hidden size-24 items-center justify-center rounded-3xl bg-white shadow-xl ring-1 ring-[var(--gray)] lg:flex xl:size-[140px] ${s.pos}`}
+            title={s.label}
+          >
+            <s.Icon className="size-8 text-primary xl:size-12" strokeWidth={1.6} />
+          </motion.a>
+        ))}
+
+        <div className="mt-10 flex flex-row flex-wrap items-center justify-center gap-4 lg:hidden">
+          {socials.map((s) => (
+            <a
+              key={s.label}
+              href={s.href}
+              target={s.href.startsWith("http") ? "_blank" : undefined}
+              rel="noreferrer"
+              className="flex size-[80px] items-center justify-center rounded-2xl bg-white shadow-lg ring-1 ring-[var(--gray)]"
+              title={s.label}
+            >
+              <s.Icon className="size-8 text-primary" strokeWidth={1.6} />
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );

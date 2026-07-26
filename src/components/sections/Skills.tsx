@@ -1,98 +1,59 @@
 import { motion } from "framer-motion";
+import {
+  FileText,
+  GitBranch,
+  Database,
+  Server,
+  Cpu,
+  Users,
+  Figma,
+  Terminal,
+  Layers,
+  Zap,
+  MessagesSquare,
+  Rocket,
+} from "lucide-react";
+import { SectionHeader } from "../SectionHeader";
 
-const groups = [
-  {
-    title: "Product",
-    items: [
-      "PRD Writing",
-      "App Flow Design",
-      "Tech Spec Documentation",
-      "Roadmap Planning",
-      "Feature Prioritization (MoSCoW)",
-      "User Story Mapping",
-      "Phase-wise Implementation",
-    ],
-  },
-  {
-    title: "User Research",
-    items: [
-      "Stakeholder interviews",
-      "Business owner requirements",
-      "Community organizer research",
-      "Pain point identification",
-    ],
-  },
-  {
-    title: "Technical",
-    items: [
-      "Node.js",
-      "React",
-      "PostgreSQL",
-      "Redis",
-      "System Design",
-      "API Design",
-      "DB Schema Design",
-    ],
-  },
-  {
-    title: "AI / LLM Products",
-    items: [
-      "Prompt Engineering",
-      "Gemini",
-      "OpenRouter",
-      "VAPI",
-      "LLM product scoping",
-    ],
-  },
-  {
-    title: "Collaboration",
-    items: [
-      "Intern mentorship (5 total)",
-      "Cross-functional coordination",
-      "Async documentation",
-      "Delivery management",
-    ],
-  },
-  {
-    title: "Tools",
-    items: ["Git", "GitHub", "Postman", "Prisma Studio", "Figma", "Vercel", "Render"],
-  },
+const techs = [
+  { name: "Product Docs", Icon: FileText, color: "text-primary" },
+  { name: "System Design", Icon: Layers, color: "text-secondary" },
+  { name: "Node.js", Icon: Server, color: "text-primary" },
+  { name: "React", Icon: Cpu, color: "text-secondary" },
+  { name: "PostgreSQL", Icon: Database, color: "text-primary" },
+  { name: "Redis", Icon: Zap, color: "text-secondary" },
+  { name: "Git", Icon: GitBranch, color: "text-primary" },
+  { name: "Figma", Icon: Figma, color: "text-secondary" },
+  { name: "Postman", Icon: Terminal, color: "text-primary" },
+  { name: "LLM Products", Icon: MessagesSquare, color: "text-secondary" },
+  { name: "Mentorship", Icon: Users, color: "text-primary" },
+  { name: "Delivery", Icon: Rocket, color: "text-secondary" },
 ];
 
 export function Skills() {
   return (
-    <section id="skills" className="relative py-24">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="mb-3 text-sm font-medium uppercase tracking-widest text-primary">
-          02 — Skills
-        </div>
-        <h2 className="font-display text-4xl font-bold md:text-5xl">
-          A <span className="text-gradient">full-stack</span> product toolkit.
-        </h2>
-
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {groups.map((g, i) => (
+    <section id="skills" className="dk-safe-x-padding dk-safe-layout dk-section-distance">
+      <SectionHeader
+        title="Technology Stack"
+        description="I care about shipping quality software fast. Here are the tools, frameworks, and disciplines I lean on to move a product from PRD to production."
+      />
+      <div className="mt-12 flex items-center justify-center">
+        <div className="flex max-w-4xl flex-row flex-wrap items-center justify-center gap-[50px]">
+          {techs.map((t, i) => (
             <motion.div
-              key={g.title}
+              key={t.name}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              className="glass-card glow-hover rounded-2xl p-6"
+              transition={{ duration: 0.5, delay: i * 0.05 }}
+              whileHover={{ scale: 1.08 }}
+              className="flex flex-col items-center gap-2"
+              title={t.name}
             >
-              <h3 className="mb-4 font-display text-lg font-semibold text-gradient">
-                {g.title}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {g.items.map((it) => (
-                  <span
-                    key={it}
-                    className="rounded-full border border-border bg-muted/40 px-3 py-1 text-xs text-muted-foreground"
-                  >
-                    {it}
-                  </span>
-                ))}
+              <div className={`flex size-[100px] items-center justify-center ${t.color}`}>
+                <t.Icon className="size-20 lg:size-[90px]" strokeWidth={1.4} />
               </div>
+              <span className="text-xs font-semibold text-accent2">{t.name}</span>
             </motion.div>
           ))}
         </div>
