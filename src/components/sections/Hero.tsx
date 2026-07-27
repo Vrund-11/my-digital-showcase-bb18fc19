@@ -100,9 +100,9 @@ export function Hero() {
             className="mt-10 grid w-full max-w-md grid-cols-3 gap-3"
           >
             {[
-              { k: "3+", v: "Products shipped" },
-              { k: "10+", v: "PRDs written" },
-              { k: "∞", v: "Cups of chai" },
+              { k: "5+", v: "Products shipped" },
+              { k: "5", v: "Interns mentored" },
+              { k: "172+", v: "API endpoints scoped" },
             ].map((s) => (
               <div
                 key={s.v}

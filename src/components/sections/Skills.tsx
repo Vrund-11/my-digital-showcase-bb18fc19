@@ -16,18 +16,18 @@ import {
 import { SectionHeader } from "../SectionHeader";
 
 const techs = [
-  { name: "Product Docs", Icon: FileText, color: "text-primary" },
-  { name: "System Design", Icon: Layers, color: "text-secondary" },
-  { name: "Node.js", Icon: Server, color: "text-primary" },
-  { name: "React", Icon: Cpu, color: "text-secondary" },
-  { name: "PostgreSQL", Icon: Database, color: "text-primary" },
-  { name: "Redis", Icon: Zap, color: "text-secondary" },
-  { name: "Git", Icon: GitBranch, color: "text-primary" },
-  { name: "Figma", Icon: Figma, color: "text-secondary" },
-  { name: "Postman", Icon: Terminal, color: "text-primary" },
-  { name: "LLM Products", Icon: MessagesSquare, color: "text-secondary" },
-  { name: "Mentorship", Icon: Users, color: "text-primary" },
-  { name: "Delivery", Icon: Rocket, color: "text-secondary" },
+  { name: "PRD Writing", Icon: FileText, color: "text-primary" },
+  { name: "App Flow Design", Icon: Layers, color: "text-secondary" },
+  { name: "Feature Prioritization", Icon: Rocket, color: "text-primary" },
+  { name: "User Story Mapping", Icon: MessagesSquare, color: "text-secondary" },
+  { name: "System Design", Icon: Cpu, color: "text-primary" },
+  { name: "API Design", Icon: Terminal, color: "text-secondary" },
+  { name: "Node.js / React", Icon: Server, color: "text-primary" },
+  { name: "PostgreSQL / Redis", Icon: Database, color: "text-secondary" },
+  { name: "LLM Products", Icon: Zap, color: "text-primary" },
+  { name: "Intern Mentorship", Icon: Users, color: "text-secondary" },
+  { name: "Git / GitHub", Icon: GitBranch, color: "text-primary" },
+  { name: "Figma (basic)", Icon: Figma, color: "text-secondary" },
 ];
 
 export function Skills() {
